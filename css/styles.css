@@ -189,7 +189,7 @@ h1, h2, h3, h4 {
 
 .header-logo { flex-shrink: 0; }
 .header-logo img {
-  height: 112px; width: auto;
+  height: calc(var(--header-h) - 12px); width: auto; /* always fits inside the bar */
   display: block;
   transition: filter .3s;
   filter: invert(1);
@@ -1089,7 +1089,7 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 768px) {
-  :root { --header-h: 72px; }
+  :root { --header-h: 80px; }
   .header-nav, .header-contact { display: none; }
   .hamburger { display: flex; }
 
