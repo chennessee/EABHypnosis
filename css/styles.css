@@ -580,9 +580,11 @@ h1, h2, h3, h4 {
   position: relative; z-index: 1;
   display: flex; align-items: center; gap: 3rem; flex-wrap: wrap;
 }
+.download-banner-cover { position: relative; flex-shrink: 0; width: 160px; height: 160px; }
+.download-banner-cover .cover-mp3 { top: auto; bottom: .55rem; right: .55rem; }
 .download-banner-image {
   width: 160px; height: 160px;
-  border-radius: var(--r-lg); object-fit: cover; flex-shrink: 0;
+  border-radius: var(--r-lg); object-fit: cover; object-position: center 25%; flex-shrink: 0;
   box-shadow: 0 8px 30px rgba(0,0,0,.22);
 }
 .download-banner-content { flex: 1; min-width: 260px; }
@@ -981,7 +983,8 @@ h1, h2, h3, h4 {
   display: grid; grid-template-columns: 260px 1fr;
 }
 .white-paper-card > *:first-child { border-radius: var(--r-lg) 0 0 var(--r-lg); overflow: hidden; }
-.white-paper-image { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+.white-paper-media { position: relative; height: 100%; min-height: 380px; }
+.white-paper-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block; }
 .white-paper-content {
   padding: 3rem; display: flex; flex-direction: column;
   justify-content: center; gap: 1rem;
@@ -1010,9 +1013,12 @@ h1, h2, h3, h4 {
   transition: var(--transition);
 }
 .download-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
-.download-card-image {
-  width: 100%; aspect-ratio: 4/5; object-fit: contain;
-  background: #eae9e4;
+.download-card-cover {
+  position: relative; width: 100%; aspect-ratio: 4/5;
+  overflow: hidden; background: #eae9e4;
+}
+.download-card-cover > img:first-child {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
 }
 .download-card-body { padding: 2rem; }
 .download-card-badges { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
@@ -1099,16 +1105,13 @@ h1, h2, h3, h4 {
   .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
   .download-banner-inner { flex-direction: column; text-align: center; }
-  /* Show full landscape image on mobile (natural 3:2 aspect) so the FREE DOWNLOAD
-     branding on the right isn't cover-cropped away by a square viewport. */
-  .download-banner-image {
-    width: 100%; max-width: 320px; height: auto; aspect-ratio: auto;
-    object-fit: contain; align-self: center;
-  }
+  .download-banner-cover { align-self: center; }
   .download-banner-desc { max-width: 100%; }
   .white-paper-card { grid-template-columns: 1fr; }
-  .white-paper-image { aspect-ratio: 16/9; max-height: 220px; width: 100%; }
+  .white-paper-media { min-height: 0; height: 420px; width: 100%; }
+  .white-paper-image { object-position: center 30%; }
   .downloads-grid { grid-template-columns: 1fr; }
+  .download-card { max-width: 560px; width: 100%; margin-inline: auto; }
   .section-padding { padding: 3.5rem 0; }
 }
 
@@ -1355,4 +1358,60 @@ h1, h2, h3, h4 {
 .back-to-top:hover { background: var(--gold); border-color: var(--gold-light); }
 @media (max-width: 600px) {
   .back-to-top { right: 1rem; bottom: 1rem; width: 44px; height: 44px; }
+}
+
+/* ==================== PHOTO COVER OVERLAYS ==================== */
+/* Brand overlay on real photography — replaces the old baked-in cover graphics. */
+.cover-overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  justify-content: flex-end; padding: 1.5rem; color: #fff;
+  background:
+    linear-gradient(to bottom, rgba(22,44,74,.5) 0%, rgba(22,44,74,0) 26%),
+    linear-gradient(to top, rgba(22,44,74,.88) 0%, rgba(22,44,74,.55) 34%, rgba(22,44,74,0) 62%);
+  pointer-events: none;
+}
+.cover-logo {
+  position: absolute; top: 1rem; left: 1rem; width: 74px; height: 74px;
+  filter: invert(1) drop-shadow(0 1px 6px rgba(0,0,0,.45));
+}
+.cover-mp3 {
+  position: absolute; top: 1.1rem; right: 1.1rem;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 3.1rem; height: 3.1rem; border-radius: 50%;
+  background: var(--gold); color: #fff; border: 2px solid rgba(255,255,255,.75);
+  font-size: .72rem; font-weight: 700; letter-spacing: .08em;
+  box-shadow: 0 4px 14px rgba(0,0,0,.28);
+}
+.download-banner-cover .cover-mp3 { width: 2.3rem; height: 2.3rem; font-size: .58rem; border-width: 1.5px; }
+.cover-text { display: flex; flex-direction: column; gap: .4rem; text-shadow: 0 1px 10px rgba(0,0,0,.35); }
+.cover-kicker {
+  font-size: .66rem; font-weight: 700; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--gold-light);
+}
+.cover-title {
+  font-family: var(--font-display); font-size: 2.1rem; font-weight: 500; line-height: 1.05;
+}
+.cover-title em { font-style: italic; color: #f3ecb4; }
+.cover-tags { font-size: .74rem; letter-spacing: .08em; opacity: .92; }
+.cover-seal {
+  position: absolute; top: .9rem; right: .9rem;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  width: 4.6rem; height: 4.6rem; border-radius: 50%;
+  background: rgba(22,44,74,.92); color: #fff; border: 1px solid var(--gold-light);
+  font-size: .52rem; font-weight: 700; letter-spacing: .14em; line-height: 1.5; text-transform: uppercase;
+}
+.cover-credit { font-size: .66rem; line-height: 1.35; opacity: .95; }
+.cover-credit strong {
+  display: block; font-family: var(--font-display); font-size: 1.02rem; font-weight: 600; letter-spacing: .02em;
+}
+.white-paper-media .cover-overlay { padding: 1.1rem; }
+.white-paper-media .cover-kicker { font-size: .58rem; letter-spacing: .12em; }
+
+@media (max-width: 400px) {
+  .cover-overlay { padding: 1.1rem; }
+  .cover-title { font-size: 1.7rem; }
+  .cover-kicker { font-size: .58rem; letter-spacing: .14em; }
+  .cover-tags { font-size: .68rem; letter-spacing: .04em; }
+  .cover-logo { width: 60px; height: 60px; }
+  .download-card-cover .cover-mp3 { width: 2.7rem; height: 2.7rem; font-size: .64rem; }
 }
